@@ -1,0 +1,3 @@
+class PetHealthRepository {
+  const PetHealthRepository();
+}

@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "1028690218200",
+    "project_id": "minion-pet-care",
+    "storage_bucket": "minion-pet-care.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1028690218200:android:b1e0896854a710a9729bad",
+        "android_client_info": {
+          "package_name": "com.example.minion_pet_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOOKsQFKCk2VJi2J3UvxQNB_7KFaEnMB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1028690218200:android:622710616572205c729bad",
+        "android_client_info": {
+          "package_name": "com.example.minion_pet_care_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOOKsQFKCk2VJi2J3UvxQNB_7KFaEnMB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1028690218200:android:349a3e588a468370729bad",
+        "android_client_info": {
+          "package_name": "com.minionpetcare.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOOKsQFKCk2VJi2J3UvxQNB_7KFaEnMB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1028690218200:android:f419e1798c13504c729bad",
+        "android_client_info": {
+          "package_name": "com.minionpetcare.minion_pet_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOOKsQFKCk2VJi2J3UvxQNB_7KFaEnMB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

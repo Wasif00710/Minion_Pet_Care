@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isProvider() {
+      return signedIn() && request.auth.token.provider == true;
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if isOwner(userId) || isAdmin();
+      allow delete: if false;
+    }
+
+    match /products/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{docId} {
+      allow read: if true;
+      allow write: if isAdmin() || isProvider();
+    }
+
+    match /providers/{docId} {
+      allow read: if true;
+      allow write: if isAdmin() || isProvider();
+    }
+
+    match /pets/{petId} {
+      allow read, create, update, delete: if signedIn() && (
+        (resource == null && request.resource.data.ownerId == request.auth.uid) ||
+        (resource != null && resource.data.ownerId == request.auth.uid) ||
+        isAdmin()
+      );
+    }
+
+    match /health_records/{recordId} {
+      allow read, create, update, delete: if signedIn() || isAdmin();
+    }
+
+    match /vaccinations/{vaccinationId} {
+      allow read, create, update, delete: if signedIn() || isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow read, create, update: if signedIn() || isAdmin() || isProvider();
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read, create, update: if signedIn() || isAdmin();
+      allow delete: if false;
+    }
+
+    match /order_items/{itemId} {
+      allow read, create, update: if signedIn() || isAdmin();
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read, create, update: if signedIn() || isAdmin();
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

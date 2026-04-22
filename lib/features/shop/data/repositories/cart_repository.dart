@@ -1,0 +1,3 @@
+class CartRepository {
+  const CartRepository();
+}
